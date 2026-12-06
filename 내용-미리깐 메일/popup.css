@@ -1,0 +1,185 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", "Malgun Gothic", sans-serif;
+  color: #172033;
+  background: #f5f7fb;
+}
+
+body {
+  width: 380px;
+  margin: 0;
+}
+
+main {
+  padding: 22px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #536587;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.intro {
+  margin: 9px 0 18px;
+  color: #536078;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+button {
+  width: 100%;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  background: #2457d6;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button + button {
+  margin-top: 8px;
+}
+
+.secondary {
+  border: 1px solid #c9d2e3;
+  color: #263650;
+  background: #fff;
+}
+
+.secondary:hover {
+  background: #edf1f8;
+}
+
+.setup-link {
+  display: block;
+  margin-top: 9px;
+  color: #2457d6;
+  font-size: 12px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.setup-link:hover {
+  text-decoration: underline;
+}
+
+button:hover {
+  background: #1948bd;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.status {
+  min-height: 20px;
+  margin: 13px 0;
+  color: #536078;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.status.error {
+  color: #a12622;
+}
+
+.score-guide {
+  margin: 0 0 12px;
+  padding: 9px 10px;
+  border-radius: 6px;
+  color: #536078;
+  background: #eaf0fb;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.score-guide strong {
+  color: #263650;
+}
+
+.results {
+  display: grid;
+  gap: 10px;
+  max-height: 330px;
+  overflow: auto;
+}
+
+.email-result {
+  padding: 12px;
+  border: 1px solid #dfe4ee;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.email-result.high {
+  border-left: 4px solid #c43d3d;
+}
+
+.email-result.medium {
+  border-left: 4px solid #d18a16;
+}
+
+.email-result.low {
+  border-left: 4px solid #28845b;
+}
+
+.email-result summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.sender,
+.subject {
+  overflow-wrap: anywhere;
+}
+
+.sender {
+  margin: 8px 0 4px;
+  color: #536078;
+  font-size: 11px;
+}
+
+.subject {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.snippet {
+  margin: 7px 0 0;
+  color: #536078;
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.reasons {
+  margin: 9px 0 0;
+  padding-left: 18px;
+  color: #39445a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+footer {
+  margin-top: 16px;
+  color: #657087;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+footer p {
+  margin: 5px 0;
+}

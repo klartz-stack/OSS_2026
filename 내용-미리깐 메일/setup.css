@@ -1,0 +1,164 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", "Malgun Gothic", sans-serif;
+  color: #172033;
+  background: #f5f7fb;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #536587;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+h1 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.intro {
+  max-width: 620px;
+  margin: 10px 0 22px;
+  color: #536078;
+  line-height: 1.6;
+}
+
+.step {
+  margin: 12px 0;
+  padding: 18px;
+  border: 1px solid #dfe4ee;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.step h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.step p {
+  margin: 8px 0;
+  color: #536078;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+a {
+  color: #2457d6;
+  font-size: 13px;
+}
+
+.actions a,
+button {
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 7px;
+  color: #fff;
+  background: #2457d6;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.actions a:hover,
+button:hover:not(:disabled) {
+  background: #1948bd;
+}
+
+.id-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.id-row code {
+  flex: 1;
+  overflow-wrap: anywhere;
+  padding: 10px;
+  border-radius: 6px;
+  background: #f0f3f9;
+  font-size: 12px;
+}
+
+label {
+  display: block;
+  margin: 12px 0 6px;
+  color: #39445a;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #c9d2e3;
+  border-radius: 6px;
+  color: #172033;
+  background: #fff;
+  font: 13px "Segoe UI", "Malgun Gothic", sans-serif;
+}
+
+textarea {
+  margin-top: 6px;
+  background: #f7f8fb;
+  font-family: Consolas, monospace;
+  line-height: 1.45;
+}
+
+#generate-snippet {
+  margin-top: 10px;
+}
+
+.secondary {
+  margin-top: 8px;
+  border: 1px solid #c9d2e3;
+  color: #263650;
+  background: #fff;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.hint {
+  color: #657087 !important;
+  font-size: 11px !important;
+}
+
+.status {
+  min-height: 18px;
+  margin-bottom: 0 !important;
+}
+
+.status.error {
+  color: #a12622;
+}
+
+.last-step {
+  border-left: 4px solid #28845b;
+}

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>전체 본문 검사 설정</title>
+    <link rel="stylesheet" href="setup.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">OPTIONAL · GMAIL API</p>
+        <h1>전체 본문 검사 설정</h1>
+        <p class="intro">
+          기본 미리보기 검사는 Cloud 설정 없이 계속 사용할 수 있습니다.
+          아래 단계는 Gmail API로 본문 전체를 검사하려는 경우에만 진행하세요.
+        </p>
+      </header>
+
+      <section class="step">
+        <h2>1. Google Cloud 프로젝트와 Gmail API 준비</h2>
+        <p>프로젝트를 만들거나 선택하고 Gmail API를 사용 설정합니다.</p>
+        <div class="actions">
+          <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noreferrer">프로젝트 만들기</a>
+          <a href="https://console.cloud.google.com/apis/library/gmail.googleapis.com" target="_blank" rel="noreferrer">Gmail API 열기</a>
+        </div>
+      </section>
+
+      <section class="step">
+        <h2>2. OAuth 동의 화면과 테스트 사용자 설정</h2>
+        <p>
+          개인 Gmail 테스트는 대상을 External, 게시 상태를 Testing으로 설정하고,
+          로그인할 계정을 테스트 사용자로 추가합니다. 본문 검사는
+          <code>gmail.readonly</code> 권한을 사용합니다.
+        </p>
+        <div class="actions">
+          <a href="https://console.cloud.google.com/auth/overview" target="_blank" rel="noreferrer">OAuth 설정 열기</a>
+          <a href="https://console.cloud.google.com/auth/audience" target="_blank" rel="noreferrer">테스트 사용자 설정</a>
+        </div>
+      </section>
+
+      <section class="step">
+        <h2>3. 확장 프로그램 ID로 OAuth 클라이언트 만들기</h2>
+        <p>현재 확장 프로그램 ID를 복사해 OAuth 클라이언트의 Chrome Extension ID로 사용하세요.</p>
+        <div class="id-row">
+          <code id="extension-id"></code>
+          <button id="copy-id" type="button">ID 복사</button>
+        </div>
+        <p class="hint">OAuth 클라이언트 유형은 Chrome Extension입니다. 확장 프로그램 ID나 설치 폴더가 달라지면 다시 설정해야 할 수 있습니다.</p>
+        <a href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noreferrer">OAuth 클라이언트 설정 열기</a>
+      </section>
+
+      <section class="step">
+        <h2>4. 클라이언트 ID를 manifest 설정으로 만들기</h2>
+        <label for="client-id">발급받은 OAuth 클라이언트 ID</label>
+        <input id="client-id" type="text" autocomplete="off" spellcheck="false"
+          placeholder="예: 123456789-abc.apps.googleusercontent.com">
+        <button id="generate-snippet" type="button">설정된 manifest.json 다운로드</button>
+        <p class="hint"><strong>중요:</strong> 다운로드된 파일을 다운로드 폴더에서 찾아 확장 프로그램 폴더 안의 기존 manifest.json에 직접 덮어씌우세요. 파일명이 manifest (1).json처럼 바뀌었다면 manifest.json으로 이름을 바꾼 뒤 교체하세요.</p>
+        <label for="manifest-snippet">다운로드할 파일에 포함될 OAuth 설정</label>
+        <textarea id="manifest-snippet" rows="6" readonly></textarea>
+        <button id="copy-snippet" class="secondary" type="button" disabled>OAuth 설정 코드만 복사</button>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <p class="hint">Chrome은 실행 중인 확장 프로그램이 자신의 manifest 파일을 직접 덮어쓰지 못하게 합니다. 다운로드한 파일로 확장 폴더의 manifest.json을 교체한 뒤 chrome://extensions에서 새로고침하세요. 클라이언트 ID는 비밀값이 아니며, client secret이나 토큰은 입력하거나 공유하지 마세요.</p>
+      </section>
+
+      <section class="step last-step">
+        <h2>5. 전체 본문 검사 승인</h2>
+        <p>팝업으로 돌아가 전체 본문 검사를 누르고, 필요한 Chrome 권한과 Google 계정 권한을 직접 승인합니다.</p>
+        <p class="hint">이 확장 프로그램은 프로젝트 생성, API 활성화, OAuth 등록을 대신 수행하지 않습니다. 이 페이지는 관련 콘솔을 열고 설정값을 준비하도록 돕습니다.</p>
+      </section>
+    </main>
+    <script src="setup-config.js"></script>
+    <script src="setup.js"></script>
+  </body>
+</html>

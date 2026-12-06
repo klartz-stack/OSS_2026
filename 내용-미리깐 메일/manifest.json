@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "내용-미리깐 메일",
+  "version": "0.3.0",
+  "description": "Gmail에 표시된 메일 미리보기에서 피싱 의심 신호를 로컬 검사합니다.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "optional_permissions": [
+    "identity"
+  ],
+  "optional_host_permissions": [
+    "https://gmail.googleapis.com/*"
+  ],
+  "oauth2": {
+    "client_id": "741300057349-6f814i6epnoqusgvv6jbvs2s1hhojihh.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/gmail.readonly"
+    ]
+  },
+  "action": {
+    "default_title": "내용-미리깐 메일",
+    "default_popup": "popup.html"
+  }
+}

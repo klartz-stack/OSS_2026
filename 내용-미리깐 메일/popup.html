@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>내용-미리깐 메일</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">GMAIL · LOCAL CHECK</p>
+        <h1>내용-미리깐 메일</h1>
+        <p class="intro">받은편지함에 표시된 제목과 미리보기를 열기 전에 검사합니다.</p>
+      </header>
+
+      <button id="scan-preview-button" type="button">현재 Gmail 미리보기 검사</button>
+      <button id="scan-full-button" class="secondary" type="button">전체 본문 검사 (선택 기능)</button>
+      <a class="setup-link" href="setup.html" target="_blank">전체 본문 검사 설정 도우미</a>
+      <p id="status" class="status" role="status" aria-live="polite">
+        Gmail 받은편지함을 열고 미리보기 검사 버튼을 누르세요.
+      </p>
+      <p class="score-guide">
+        <strong>점수 기준</strong> 긴급 표현 +2 · 민감정보 요구 +2 · 링크 +1 · 의심 URL은 +3 추가.<br>
+        0–1점: 낮음 · 2–3점: 주의 · 4점 이상: 위험 신호 많음
+      </p>
+      <section id="results" class="results" aria-label="검사 결과"></section>
+      <footer>
+        <p>기본 검사는 미리보기만 읽어 이 기기에서 처리하며, Google Cloud 설정이 필요 없습니다.</p>
+        <p>전체 본문 검사는 선택 기능이며 Google API 설정이 필요합니다. 결과는 안전을 보장하지 않습니다.</p>
+      </footer>
+    </main>
+    <script src="scanner.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
