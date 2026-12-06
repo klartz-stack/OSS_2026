@@ -11,9 +11,9 @@ Gmail 받은편지함의 미리보기에서 피싱 의심 신호를 검사하는
 
 ## 다운로드 및 설치 준비
 
-확장 프로그램에 필요한 파일은 모두 `내용-미리깐 메일` 폴더 안에 있습니다. 저장소 전체를 ZIP으로 다운로드했다면 압축을 푼 뒤 `Project\내용-미리깐 메일` 폴더를 사용하세요. Chrome에 등록할 때는 ZIP 파일이나 저장소 최상위 폴더가 아니라, `manifest.json`이 들어 있는 이 프로젝트 폴더를 선택하면 됩니다. 폴더 안의 파일을 따로 선택하거나 빌드할 필요는 없습니다.
+확장 프로그램에 필요한 파일은 모두 `내용-미리깐 메일` 폴더 안에 있습니다. 저장소 전체를 ZIP으로 다운로드했다면 압축을 푼 뒤 저장소 최상위 폴더 안의 `내용-미리깐 메일` 폴더를 사용하세요. Chrome에 등록할 때는 ZIP 파일이나 저장소 최상위 폴더가 아니라, `manifest.json`이 들어 있는 이 프로젝트 폴더를 선택하면 됩니다. 폴더 안의 파일을 따로 선택하거나 빌드할 필요는 없습니다.
 
-기본 미리보기 검사는 별도의 Google Cloud 설정 없이 사용할 수 있습니다. Gmail API로 본문 전체를 검사하려면 각 사용자가 자신의 Google Cloud 프로젝트와 OAuth를 설정해야 합니다. 다른 컴퓨터에서 사용할 때의 설정은 [다른 컴퓨터에서 사용](#다른-컴퓨터에서-사용)을 참고하세요.
+기본 미리보기 검사는 별도의 Google Cloud 설정 없이 사용할 수 있습니다. Gmail API로 본문 전체를 검사하려면 각 사용자가 자신의 Google Cloud 프로젝트와 OAuth를 설정해야 합니다. 다른 컴퓨터에서 사용할 때의 설정은 하단의 선택 기능을 참고해주세요.
 
 ## 기본 사용: Cloud 설정 없이 미리보기 검사
 
@@ -79,10 +79,29 @@ Gmail 받은편지함의 미리보기에서 피싱 의심 신호를 검사하는
 
 ## 테스트
 
-Node.js가 설치되어 있다면 이 폴더에서 다음 명령을 실행합니다.
+Node.js가 설치되어 있다면 저장소 최상위 폴더에서 다음 명령을 실행합니다.
 
 ```powershell
+Set-Location .\내용-미리깐 메일
 node --test tests/*.test.js
 ```
 
 테스트는 점수 판정, 미리보기 추출, OAuth 클라이언트 ID 형식 및 manifest 설정 구성을 확인합니다. 실제 파일 다운로드와 Gmail/Google OAuth 동작은 Chrome에서 별도로 확인해야 합니다.
+
+## 참고 자료
+
+아래 공식 문서는 확장 프로그램의 권한·API 및 Gmail 메일 조회 동작을 확인할 때 참고할 수 있습니다.
+
+- [Chrome Extensions: Manifest V3](https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3)
+- [Chrome Extensions: activeTab 권한](https://developer.chrome.com/docs/extensions/develop/concepts/activeTab)
+- [Chrome Extensions: Scripting API](https://developer.chrome.com/docs/extensions/reference/api/scripting)
+- [Chrome Extensions: Identity API](https://developer.chrome.com/docs/extensions/reference/api/identity)
+- [Gmail API: messages.list](https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/list)
+- [Gmail API: messages.get](https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/get)
+- [Gmail API: OAuth 범위](https://developers.google.com/workspace/gmail/api/auth/scopes)
+
+위 링크는 사용 중인 플랫폼과 API의 공식 사양 자료입니다. 외부 저장소나 예제에서 코드를 가져오거나 수정해 사용한 경우에는 해당 코드의 원본 링크·작성자·라이선스를 별도로 명시해야 합니다.
+
+## AI 도구 활용
+
+개발 과정에서 Copilot을 요구사항 정리, 코드 작성·수정, 테스트 및 문서 정리의 보조 도구로 활용했습니다. 최종 결과물의 검토와 기능 확인은 개발자가 수행했습니다.
